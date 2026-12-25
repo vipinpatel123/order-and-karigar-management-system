@@ -1,20 +1,13 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\KarigarController;
-use App\Http\Controllers\KarigarSettingController;
-use App\Http\Controllers\OrderManagementController;
-use App\Http\Controllers\OrderSettingController;
-use App\Http\Controllers\PurchaseBillController;
-use App\Http\Controllers\SellBillController;
 use Illuminate\Support\Facades\Route;
 
-Route::controller(DashboardController::class)->group(function () {
+Route::controller(\App\Http\Controllers\DashboardController::class)->group(function () {
     Route::get('/', 'index')->name('dashboard');
     Route::get('/dashboard', 'index')->name('dashboard.index');
 });
 
-Route::controller(OrderSettingController::class)
+Route::controller(\App\Http\Controllers\OrderSettingController::class)
     ->prefix('orders/settings')
     ->name('orders.settings.')
     ->group(function () {
@@ -25,7 +18,7 @@ Route::controller(OrderSettingController::class)
 
 Route::prefix('orders')
     ->name('orders.')
-    ->controller(OrderManagementController::class)
+    ->controller(\App\Http\Controllers\OrderManagementController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/dashboard-data', 'dashboardData')->name('dashboard-data');
@@ -58,7 +51,7 @@ Route::prefix('orders')
 
 Route::prefix('purchases')
     ->name('purchases.')
-    ->controller(PurchaseBillController::class)
+    ->controller(\App\Http\Controllers\PurchaseBillController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
@@ -67,21 +60,11 @@ Route::prefix('purchases')
 
 Route::prefix('sales')
     ->name('sales.')
-    ->controller(SellBillController::class)
+    ->controller(\App\Http\Controllers\SellBillController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
         Route::post('/', 'store')->name('store');
-    });
-
-Route::prefix('karigar/settings')
-    ->name('karigar.settings.')
-    ->controller(KarigarSettingController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::post('/', 'update')->name('update');
-        Route::post('/reset', 'reset')->name('reset');
-        Route::get('/preview-pdf', 'previewPdf')->name('preview-pdf');
     });
 
 Route::prefix('karigar/settings')
@@ -96,7 +79,7 @@ Route::prefix('karigar/settings')
 
 Route::prefix('karigar')
     ->name('karigar.')
-    ->controller(KarigarController::class)
+    ->controller(\App\Http\Controllers\KarigarController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/issue-work', 'issueWorkPage')->name('issue-work');
